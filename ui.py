@@ -6,9 +6,12 @@ from html import escape
 from app import get_agent_executor
 from langchain_core.callbacks import BaseCallbackHandler
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 
-st.set_page_config(page_title="AI Agent", page_icon="✦", layout="centered")
+
+st.set_page_config(page_title="AI Agent", page_icon="✦", layout="wide")
 
 st.markdown(
     """
@@ -32,7 +35,7 @@ st.markdown(
 
 /* Main content */
 .block-container {
-    max-width: 760px;
+    max-width: 1100px;
     padding-top: 2rem;
     padding-bottom: 7rem;
 }
@@ -65,7 +68,7 @@ h1 {
 
     border-radius: 18px 18px 4px 18px;
 
-    font-size: 0.925rem;
+    font-size: 1.05rem;
     line-height: 1.65;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
@@ -86,7 +89,7 @@ div[class*="st-key-user_bubble_"] p,
 div[class*="st-key-user_bubble_"] li,
 div[class*="st-key-user_bubble_"] span {
     color: var(--background-color) !important;
-    font-size: 0.925rem;
+    font-size: 1.05rem;
     line-height: 1.6;
 }
 
@@ -121,6 +124,8 @@ div[class*="st-key-assistant_bubble_"] {
 div[class*="st-key-assistant_bubble_"] p,
 div[class*="st-key-assistant_bubble_"] li {
     color: var(--text-color) !important;
+    font-size: 1.1rem;
+    line-height: 1.7;
 }
 
 /* Message metadata */
@@ -181,7 +186,7 @@ div[class*="st-key-assistant_bubble_"] li {
 
 /* Center the input area */
 [data-testid="stBottomBlockContainer"] {
-    max-width: 760px !important;
+    max-width: 1100px !important;
     padding-top: 0.8rem !important;
     padding-bottom: 1.25rem !important;
 }
@@ -301,7 +306,7 @@ def display_message(role: str, content: str, index: int, timestamp: str) -> None
 
         return
 
-    columns = st.columns([1, 9, 1])
+    columns = st.columns([0.3, 15, 0.3])
 
     with columns[1]:
         st.markdown(
@@ -329,7 +334,7 @@ for index, message in enumerate(st.session_state.messages):
 
 if question := st.chat_input("Ask a question"):
 
-    timestamp = datetime.now().strftime("%I:%M %p")
+    timestamp = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%I:%M %p")
 
     # Save user message
     st.session_state.messages.append({
@@ -345,7 +350,7 @@ if question := st.chat_input("Ask a question"):
         timestamp,
     )
 
-    columns = st.columns([1, 9, 1])
+    columns = st.columns([0.3, 15, 0.3])
 
     with columns[1]:
 
@@ -375,8 +380,7 @@ if question := st.chat_input("Ask a question"):
             # Display final answer
             answer = response["output"]
 
-            timestamp = datetime.now().strftime("%I:%M %p")
-
+            timestamp = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%I:%M %p")
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": answer,
